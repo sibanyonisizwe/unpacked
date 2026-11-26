@@ -1,0 +1,20 @@
+{
+  "Region":"northAmerica",
+  "Body Style":"Coupe",
+  "Config Type":"Custom",
+  "Configuration":"V8 Stage 2 1750",
+  "Description":"4.4L V8 with forged long block, Stage 2 twin turbochargers (35 psi), Stage 2 boost ECU with launch control, high capacity cooling, nitrous oxide, 7-speed dual clutch transmission and race AWD. Built for the 7-second quarter mile.",
+  "Drivetrain":"AWD",
+  "Fuel Type":"Gasoline",
+  "Induction Type":"Turbo",
+  "Off-Road Score":20,
+  "Population":1,
+  "Power":1750,
+  "PowerPeakRPM":"7500",
+  "Propulsion":"ICE",
+  "Torque":1780,
+  "TorquePeakRPM":"7000",
+  "Transmission":"Automatic",
+  "Value":120000,
+  "defaultPaintName1":"Alpine White"
+}

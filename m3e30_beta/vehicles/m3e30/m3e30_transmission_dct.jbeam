@@ -1,0 +1,81 @@
+{
+//7-speed dual clutch transmission for the M3 E30.
+//Same slotType ("m3e30_transmission") and same gearbox node ("tra1") as the manual gearboxes,
+//so it fits every engine (S14B23, I6, V8) and every transfer case / differential.
+//A DCT has built-in clutches, so it has no flywheel slot.
+"m3e30_transmission_7DCT": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"7-Speed Dual Clutch Transmission",
+        "value":3200,
+    },
+    "slotType" : "m3e30_transmission",
+    "slots": [
+        ["type", "default", "description"],
+        ["m3e30_transfer_case","m3e30_transfer_case_RWD", "Transfer Case"],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["dctGearbox", "gearbox", "mainEngine", 1],
+    ],
+    "gearbox": {
+        "uiName":"Gearbox",
+        "gearRatios":[-3.40, 0, 4.10, 2.65, 1.85, 1.38, 1.08, 0.88, 0.73],
+        "friction":1.20,
+        "dynamicFriction":0.0012,
+        "torqueLossCoef": 0.0155,
+        "parkLockTorque":2000,
+        "additionalEngineInertia":0.03,
+        "gearboxNode:":["tra1"],
+
+        "gearWhineCoefsInput":  [0.60, 0.00, 0.13, 0.13, 0.13, 0.13, 0.13, 0.13, 0.13],
+        "gearWhineCoefsOutput": [0.00, 0.00, 0.27, 0.27, 0.27, 0.27, 0.27, 0.27, 0.27],
+        "gearWhineInputEvent": "event:>Vehicle>Transmission>helical_01>twine_in_tuned",
+        "gearWhineOutputEvent": "event:>Vehicle>Transmission>helical_01>twine_out_tuned",
+        "visualPositionRelativeParent":[0,0.4,0]
+    },
+    "vehicleController": {
+        "automaticModes":"PRNDSM",
+        "calculateOptimalLoadShiftPoints": true,
+        "shiftDownRPMOffsetCoef":1.15,
+        "transmissionGearChangeDelay":0.25,
+        "aggressionHoldOffThrottleDelay":2.5,
+        "aggressionSmoothingUp":2,
+        "aggressionSmoothingDown":0.15,
+        "gearboxDecisionSmoothingUp":2,
+        "gearboxDecisionSmoothingDown":2,
+        "lowShiftDownRPM":1500,
+        "lowShiftUpRPM":2800,
+        "clutchLaunchStartRPM": 2500,
+        "clutchLaunchTargetRPM": 3200,
+        "dctClutchTime": 0.025
+    },
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["m3e30_transmission", ["m3e30_engine","m3e30_transmission"],[]{"pos":{"x":0,"y":0,"z":0}}],
+    ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":"m3e30_transmission"},
+         {"nodeWeight":22},
+         ["tra1", 0.0, -0.22, 0.4],
+         {"group":""},
+    ],
+    "beams":[
+        ["id1:", "id2:"],
+        //--TRANSMISSION CONE--
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        {"beamSpring":20001000,"beamDamp":500},
+        {"beamDeform":250000,"beamStrength":"FLT_MAX"},
+        ["tra1","e1r"],
+        ["tra1","e3r"],
+        ["tra1","e1l"],
+        ["tra1","e3l"],
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+}
