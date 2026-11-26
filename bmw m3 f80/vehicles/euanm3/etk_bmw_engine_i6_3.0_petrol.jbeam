@@ -1,0 +1,387 @@
+{
+// Extreme-power upgrade parts for the 3.0L I6.
+// Every part uses an existing slotType from etk_engine_i6_3.0_petrol.jbeam / etk800_radiator.jbeam,
+// so each one can be swapped in or out independently of the stock parts.
+// Target setup: Forged block + Extreme radiator + Stage 2 Big Turbo + Stage 3 Plus ECU (about 2000hp).
+
+"euanm3_engine_i6_internals_forged": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"Forged Closed-Deck Iron Block",
+        "value":14500,
+    },
+    "slotType" : "euanm3_engine_i6_internals",
+    "mainEngine":{
+        //stronger, heavier block and rotating assembly
+        "engineBlockMaterial":"iron",
+        "$+maxRPM":500,
+        "$*friction":1.2,
+        "$*dynamicFriction":1.2,
+        "$*inertia":1.35,
+        "$*engineBrakeTorque":1.3,
+        "oilVolume":8,
+
+        //engine durability
+        "cylinderWallTemperatureDamageThreshold":240,
+        "headGasketDamageThreshold":6000000,
+        "pistonRingDamageThreshold":6000000,
+        "connectingRodDamageThreshold":8000000,
+        "maxTorqueRating": 3200,
+        "maxOverTorqueDamage": 4000,
+    },
+},
+"euanm3_radiator_extreme": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"Extreme Performance Radiator",
+        "value":3200,
+    },
+    "slotType" : "euanm3_radiator",
+    "flexbodies": [
+         ["mesh", "[group]:", "nonFlexMaterials"],
+         ["euanm3_radiator", ["etk_radiator"]],
+    ],
+    "mainEngine":{
+        "radiatorArea":0.6,
+        "radiatorEffectiveness":42000,
+        "coolantVolume":14,
+        "radiatorFanType":"electric",
+        "radiatorFanTemperature":95,
+        "radiatorFanMaxAirSpeed":5,
+        "thermostatTemperature":85,
+        "radiatorFanLoopEvent": "event:>Vehicle>Cooling Fan>Electric_05",
+        "radiatorFanVolume": 0.7,
+
+        //damage deformGroups
+        "deformGroups_radiator":["radiator_damage"],
+        },
+    "nodes": [
+        ["id", "posX", "posY", "posZ"],
+        //radiator
+        {"frictionCoef":0.5},
+        {"nodeMaterial":"|NM_METAL"},
+        {"selfCollision":false},
+        {"collision":true},
+        {"group":"etk_radiator"},
+        {"nodeWeight":4.2},
+        {"engineGroup":"radiator"},
+        {"chemEnergy":200,"burnRate":0.4,"flashPoint":250,"specHeat":0.8,"smokePoint":150,"selfIgnitionCoef":false},
+        ["rad1", 0.0, -1.78, 0.8],
+        {"chemEnergy":false,"burnRate":false,"flashPoint":false,"specHeat":false,"smokePoint":false,"selfIgnitionCoef":false},
+        ["rad2", 0.0, -1.78, 0.35],
+        {"engineGroup":""},
+        {"group":""},
+    ],
+    "beams": [
+        ["id1:", "id2:"],
+        {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+        {"beamSpring":1000000,"beamDamp":150},
+        {"beamDeform":12000,"beamStrength":"FLT_MAX"},
+        {"deformGroup":"radiator_damage","deformationTriggerRatio":0.05},
+        //radiator
+        {"deformLimitExpansion":""},
+        ["rad2", "rad1"],
+        ["rad1", "f15"],
+        ["rad1", "f15r"],
+        ["rad1", "f13rr"],
+        ["rad1", "f11rr"],
+        ["rad1", "f15l"],
+        ["rad1", "f13ll"],
+        ["rad1", "f11ll"],
+        ["rad2", "f18"],
+        ["rad2", "f18r"],
+        ["rad2", "f11rr"],
+        ["rad2", "f13rr"],
+        ["rad2", "f18l"],
+        ["rad2", "f11ll"],
+        ["rad2", "f13ll"],
+        //to Engine
+        {"beamSpring":14000,"beamDamp":300},
+        {"beamDeform":2200,"beamStrength":5000},
+        {"optional":true},
+        //duplicate beams for better flexbody breaking
+        ["rad1","e4r"],
+        ["rad1","e4l"],
+        ["rad1","e4r"],
+        ["rad1","e4l"],
+        //tube
+        ["rad2","e4l"],
+        {"optional":false},
+        {"deformGroup":""},
+        {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"euanm3_engine_i6_ecu_stage3_plus": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"STAGE 3 Plus ECU",
+        "value":9800,
+    },
+    "slotType" : "euanm3_engine_i6_ecu",
+    "slots": [
+        ["type", "default", "description"],
+        ["euanm3_engine_ecu_speedlimit","", "Speed Limiter", {"coreSlot":true}],
+    ],
+    "mainEngine":{
+        "idleRPM":800,
+        "revLimiterRPM":7500,
+        "revLimiterType": "timeBased",
+        "revLimiterCutTime":0.1,
+        "revLimiterMaxAllowedRPMOvershoot":300,
+        //retuned fuel and ignition maps: stronger, flatter base torque
+        "torque":[
+            ["rpm", "torque"],
+            [0, 0],
+            [350, 170],
+            [700, 250],
+            [1000, 350],
+            [2000, 560],
+            [2500, 620],
+            [3000, 660],
+            [4000, 660],
+            [4500, 660],
+            [5000, 660],
+            [6000, 600],
+            [7000, 520],
+            [7500, 480],
+        ],
+        "burnEfficiency":[
+            [0, 0.16],
+            [0.05, 0.36],
+            [0.4, 0.55],
+            [0.7, 0.50],
+            [1, 0.40],
+        ],
+    },
+},
+"euanm3_intake_i6_turbo_stage2_big": {
+    "information":{
+        "authors":"BeamNG",
+        "name":"Stage 2 Big Turbocharger",
+        "value":16500,
+    },
+    "slotType" : "euanm3_intake_i6",
+    "turbocharger": {
+        "bovSoundFileName":"event:>Vehicle>Forced_Induction>Turbo_02>turbo_bov_race",
+        "hissLoopEvent":"event:>Vehicle>Forced_Induction>Turbo_02>turbo_hiss_race",
+        "whineLoopEvent":"event:>Vehicle>Forced_Induction>Turbo_02>turbo_spin_race",
+        "turboSizeCoef": 1.2,
+        "bovSoundVolumeCoef": 0.6,
+        "hissVolumePerPSI": 0.030,
+        "whineVolumePer10kRPM": 0.05,
+        "whinePitchPer10kRPM": 0.07,
+        "wastegateStart":52.0,
+        "wastegateLimit":53.0,
+        "maxExhaustPower": 22000,
+        "backPressureCoef": 0.000009,
+        "pressureRatePSI": 28,
+        "frictionCoef": 52,
+        "inertia":3.4,
+        "damageThresholdTemperature": 900,
+        "pressurePSI":[
+            //turbineRPM, pressure(PSI)
+            [0,         -3.5],
+            [30000,     -1],
+            [60000,     3],
+            [90000,     12],
+            [150000,    28],
+            [200000,    42],
+            [250000,    55],
+        ],
+        "engineDef":[
+            //engineRPM, efficiency, exhaustFactor
+            //low-rpm efficiency is kept modest so boost builds progressively for street driving
+            [0,     0.0,    0.3],
+            [650,   0.15,   0.3],
+            [1000,   0.2,   0.4],
+            [1400,  0.3,   0.6],
+            [2000,  0.45,    0.85],
+            [2500,  0.55,    0.95],
+            [3000,  0.65,    1.0],
+            [3500,  0.8,    1.0],
+            [4000,  0.92,    1.0],
+            [4500,  1.0,    1.0],
+            [5000,  1.0,    1.0],
+            [6000,  1.0,    1.0],
+            [7000,  0.95,    1.0],
+            [8000,  0.8,    1.0],
+        ],
+    },
+    "mainEngine": {
+        //turbocharger name
+        "turbocharger":"turbocharger",
+        "$*afterFireAudibleThresholdInstant": 1,
+        "$*instantAfterFireCoef": 3.5,
+        "$*instantAfterFireVolumeCoef": 3.5,
+        "$*afterFireAudibleThresholdShift":1,
+        "$*shiftAfterFireVolumeCoef": 1,
+        "$*afterFireAudibleThresholdSustained": 1,
+        "$*sustainedAfterFireCoef": 5,
+        "$*sustainedAfterFireTime": 2,
+        "$*sustainedAfterFireVolumeCoef": 1,
+        //turbocharger deform groups
+        "deformGroups_turbo":["mainEngine_turbo","mainEngine_intercooler","mainEngine_piping"]
+    },
+    "soundConfig": {
+        "$+intakeMuffling":-0.4,
+        "$+maxLoadMix": 0.2,
+        "$+minLoadMix": 0.1,
+        "$+mainGain":4,
+        "$+offLoadGain": 0.00,
+        "$+eqHighGain": 0.00,
+        "$+eqLowGain": 2.00,
+        "$+eqFundamentalGain": 5.00,
+    },
+    "soundConfigExhaust": {
+        "$+maxLoadMix": 0.2,
+        "$+minLoadMix": 0.00,
+        "$+mainGain": 4.0,
+        "$+offLoadGain": 0.00,
+        "$+eqHighGain": 0.00,
+        "$+eqLowGain": 2.00,
+        "$+eqFundamentalGain": 5.00,
+    },
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["euanm3_header_i6_turbo", ["euanm3_engine", "euanm3_header"],[]{"pos":{"x":0,"y":0,"z":0}}],
+        ["euanm3_intake_i6_turbo", ["euanm3_engine","euanm3_radiator"],[]{"pos":{"x":0,"y":0,"z":0}}],
+        {"deformGroup":"mainEngine_piping", "deformMaterialBase":"euanm3800", "deformMaterialDamaged":"invis"},
+        ["euanm3_icpipe_t_i6", ["euanm3_engine","euanm3_radiator"],[]{"pos":{"x":0,"y":0,"z":0}}],
+        ["euanm3_icpipe_i_i6", ["euanm3_engine","euanm3_radiator"],[]{"pos":{"x":0,"y":0,"z":0}}],
+        {"deformGroup":""},
+        ["euanm3_intercooler", ["euanm3_intercooler", "euanm3_radiator"],[]{"pos":{"x":0,"y":0,"z":0}}],
+    ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         {"selfCollision":false},
+         {"collision":true},
+         {"frictionCoef":0.5},
+         {"nodeMaterial":"|NM_METAL"},
+
+         //turbo
+         {"nodeWeight":6.5},
+         {"group":"euanm3_turbo"},
+         ["turbo", -0.2, -1.3, 0.52],
+
+         //exhaust manifold
+         {"group":"euanm3_header"},
+         ["exm1r", -0.2, -0.9, 0.27],
+
+         //intercooler
+         {"nodeWeight":3.0},
+         {"group":"euanm3_intercooler"},
+         ["interc1r", -0.3, -2.1, 0.32],
+         ["interc1l", 0.3, -2.1, 0.32],
+
+         //airbox
+         {"nodeWeight":1.0},
+         {"group":"euanm3_airbox"},
+         {"nodeMaterial":"|NM_PLASTIC"},
+         ["airb1", 0.35, -1.75, 0.8],
+         ["airb2", -0.35, -1.9, 0.76],
+         {"engineGroup":""},
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+
+          //turbo
+          {"beamSpring":2750550,"beamDamp":125},
+          {"beamDeform":60000,"beamStrength":"FLT_MAX"},
+          {"deformLimitExpansion":""},
+          {"deformGroup":"mainEngine_turbo", "deformationTriggerRatio":0.001}
+          ["turbo", "e1r"],
+          ["turbo", "e1l"],
+          ["turbo", "e2r"],
+          ["turbo", "e2l"],
+          ["turbo", "e3r"],
+          ["turbo", "e3l"],
+          ["turbo", "e4l"],
+          ["turbo", "e4r", {"isExhaust":"mainEngine"}],
+
+          //exhaust manifold
+          {"beamSpring":2750550,"beamDamp":125},
+          {"beamDeform":60000,"beamStrength":"FLT_MAX"},
+          ["exm1r", "e1r"],
+          ["exm1r", "e1l"],
+          ["exm1r", "e2r"],
+          ["exm1r", "e2l"],
+          ["exm1r", "e3r"],
+          ["exm1r", "e3l"],
+          ["exm1r", "e4r"],
+          ["exm1r", "e4l"],
+          ["exm1r", "turbo", {"isExhaust":"mainEngine"}],
+
+          //intercooler
+          {"beamSpring":1001000,"beamDamp":100},
+          {"beamDeform":8000,"beamStrength":"FLT_MAX"},
+          {"deformGroup":"mainEngine_intercooler", "deformationTriggerRatio":0.1}
+          {"deformLimitExpansion":1.5},
+          ["interc1r", "interc1l"],
+          ["interc1l", "f18l"],
+          ["interc1l", "f11ll"],
+          ["interc1l", "f13ll"],
+          ["interc1l", "f18"],
+          ["interc1l", "f15"],
+          ["interc1r", "f11rr"],
+          ["interc1r", "f18r"],
+          ["interc1r", "f18"],
+          ["interc1r", "f13rr"],
+          ["interc1r", "f15"],
+          ["interc1r", "f10rr"],
+          ["interc1l", "f10ll"],
+          {"deformLimitExpansion":""},
+
+          //intercooler piping
+          {"beamSpring":501000,"beamDamp":400},
+          {"beamDeform":8000,"beamStrength":25000},
+          {"deformGroup":"mainEngine_piping", "deformationTriggerRatio":0.01}
+          ["interc1l", "e2l"],
+          ["interc1l", "e4l"],
+          ["interc1l", "e2r"],
+          ["interc1l", "e4r"],
+          ["interc1l", "e2l"],
+          ["interc1l", "e4l"],
+          ["interc1l", "e2r"],
+          ["interc1l", "e4r"],
+          ["interc1r", "turbo"],
+          ["interc1l", "turbo"],
+          ["interc1l", "airb1"],
+          ["interc1r", "airb1"],
+          {"deformGroup":""}
+
+          //airbox
+          {"beamSpring":101000,"beamDamp":300},
+          {"beamDeform":3000,"beamStrength":25000},
+          {"deformGroup":"mainEngine_intake", "deformationTriggerRatio":0.01}
+          ["airb1", "e3r"],
+          ["airb1", "e3l"],
+          ["airb1", "e4r"],
+          ["airb1", "e4l"],
+          ["airb1", "e2l"],
+          ["airb1", "e2r"],
+          ["airb2", "e3r"],
+          ["airb2", "e3l"],
+          ["airb2", "e4r"],
+          ["airb2", "e4l"],
+          ["airb2", "e2l"],
+          ["airb2", "e2r"],
+          ["airb2", "airb1"],
+          {"deformGroup":""}
+
+          //attach to body
+          {"beamDeform":2000,"beamStrength":15000},
+          ["airb2", "f13rr"],
+          ["airb2", "f15r"],
+          ["airb2", "f15"],
+          ["airb2", "f11rr"],
+          ["airb2", "f15rr"],
+
+          ["airb1", "f12ll"],
+          ["airb1", "f15ll"],
+          ["airb1", "f13ll"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+}
